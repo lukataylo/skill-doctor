@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill Doctor - Claude Code skill converter</title>
+    <meta
+      name="description"
+      content="Diagnose Claude Code skills and convert them into portable Claude skills with directory, file, and diff previews."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Codex Skill Doctor</p>
+          <h1>Skill surgery for Claude Code patients with mysterious YAML rashes.</h1>
+          <p>
+            Drop in a Claude Code skill, watch the doctor diagnose trigger rot,
+            then preview the cleaned-up Claude-compatible directory, files, and
+            exact changes before discharge.
+          </p>
+          <div class="actions">
+            <a href="#browser" class="primary">Open the clinic</a>
+            <span>No menus of doom. One recommended path.</span>
+          </div>
+          <div class="mode-switch" aria-label="Conversion quality mode">
+            <button class="active" data-mode="regex" type="button">Normal regex mode</button>
+            <button data-mode="api" type="button">BYO API quality mode</button>
+          </div>
+        </div>
+        <figure class="logo-card">
+          <img
+            src="./assets/skill-doctor-logo.png"
+            alt="Smiling doctor robot with stethoscope and before-after skill folders"
+          />
+        </figure>
+      </section>
+
+      <section class="browser" id="browser" aria-label="Skill Doctor browser">
+        <div class="chrome">
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="tabs">
+            <button class="active" type="button">Triage</button>
+            <button type="button">Directory</button>
+            <button type="button">File preview</button>
+          </div>
+          <div class="address">skilldoctor://convert/claude-code-to-claude?mode=<span id="mode-address">regex</span></div>
+        </div>
+
+        <div class="workspace">
+          <aside class="sidebar">
+            <header class="panel-header">
+              <span>Directory preview</span>
+              <div class="segmented">
+                <button id="before-tree" type="button">Before</button>
+                <button id="after-tree" class="selected" type="button">After</button>
+              </div>
+            </header>
+            <div class="tree" id="tree"></div>
+            <div class="prescription" id="prescription">
+              <strong>Normal regex mode</strong>
+              <p>Fast local scan for frontmatter, references, templates, and obvious trigger problems.</p>
+            </div>
+          </aside>
+
+          <section class="viewer">
+            <header class="viewer-header">
+              <div>
+                <span class="badge" id="file-status">Rewritten</span>
+                <h2 id="file-title">SKILL.md</h2>
+                <p id="file-diagnosis"></p>
+              </div>
+              <div class="segmented">
+                <button data-view="before" type="button">before</button>
+                <button data-view="after" type="button">after</button>
+                <button data-view="diff" class="selected" type="button">diff</button>
+              </div>
+            </header>
+            <div class="path-row">
+              <span id="source-path"></span>
+              <span aria-hidden="true">-></span>
+              <span id="converted-path"></span>
+            </div>
+            <pre class="code-pane"><code id="code"></code></pre>
+          </section>
+
+          <aside class="notes">
+            <header class="panel-header"><span>Changes made</span></header>
+            <ul class="change-list" id="changes"></ul>
+            <div class="vitals">
+              <header class="panel-header"><span>Skill vitals</span></header>
+              <div class="vital"><strong>Trigger pulse</strong><span>92%</span><p>Description uses concrete words and realistic variants.</p></div>
+              <div class="vital"><strong>Context pressure</strong><span>Low</span><p>Long guidance moved into references.</p></div>
+              <div class="vital"><strong>Portability</strong><span>Clean</span><p>Claude Code-only extras removed from the default path.</p></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="checks">
+        <div>
+          <p class="kicker">Post-op checklist</p>
+          <h2>The doctor does not discharge a skill until it can explain when it should stay quiet.</h2>
+        </div>
+        <div class="check-grid">
+          <article><span>01</span><p>Scanned .claude/skills for acute first-person triggeritis.</p></article>
+          <article><span>02</span><p>Removed Claude Code-only context: fork from the portable default.</p></article>
+          <article><span>03</span><p>Moved the giant playbook into references/ for progressive disclosure.</p></article>
+          <article><span>04</span><p>Added should-trigger and near-miss should-not-trigger tests.</p></article>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
